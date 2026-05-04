@@ -1,0 +1,23 @@
+diff --git a/node_modules/react-native-drop-shadow/index.js b/node_modules/react-native-drop-shadow/index.js
+index c492b0b..a23f065 100644
+--- a/node_modules/react-native-drop-shadow/index.js
++++ b/node_modules/react-native-drop-shadow/index.js
+@@ -1,9 +1,16 @@
+ import React from "react";
+-import { Platform, View } from "react-native";
++import { Platform, StyleSheet, View } from "react-native";
+ import { requireNativeComponent } from "react-native";
+ 
+ const ShadowDrop =
+   Platform.OS === "android" ? requireNativeComponent("DropShadow") : View;
+ export default React.memo((props) => {
+-  return React.createElement(ShadowDrop, props);
++  const flattenedStyle = StyleSheet.flatten(props.style) || {};
++  const { pointerEvents, ...style } = flattenedStyle;
++
++  return React.createElement(ShadowDrop, {
++    ...props,
++    pointerEvents: props.pointerEvents ?? pointerEvents,
++    style,
++  });
+ });

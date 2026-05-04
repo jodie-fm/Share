@@ -1,0 +1,28 @@
+diff --git a/node_modules/@wave909/react-native-inset-shadow/lib/module/styles/index.js b/node_modules/@wave909/react-native-inset-shadow/lib/module/styles/index.js
+index e360306..0c997d2 100644
+--- a/node_modules/@wave909/react-native-inset-shadow/lib/module/styles/index.js
++++ b/node_modules/@wave909/react-native-inset-shadow/lib/module/styles/index.js
+@@ -6,7 +6,8 @@ export default StyleSheet.create({
+   },
+   shadow: {
+     position: 'absolute',
+-    alignSelf: 'center'
++    alignSelf: 'center',
++    pointerEvents: 'none'
+   },
+   left: {
+     width: 10,
+diff --git a/node_modules/@wave909/react-native-inset-shadow/src/styles/index.tsx b/node_modules/@wave909/react-native-inset-shadow/src/styles/index.tsx
+index c5de244..ce5098a 100644
+--- a/node_modules/@wave909/react-native-inset-shadow/src/styles/index.tsx
++++ b/node_modules/@wave909/react-native-inset-shadow/src/styles/index.tsx
+@@ -8,7 +8,8 @@ export default StyleSheet.create({
+   shadow: {
+     position: 'absolute',
+     alignSelf: 'center',
+-  },
++    pointerEvents: 'none',
++  } as any,
+   left: {
+     width: 10,
+     height: '100%',
