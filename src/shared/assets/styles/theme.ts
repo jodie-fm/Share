@@ -1,3 +1,6 @@
+import { StyleSheet } from 'react-native';
+import { Platform } from 'react-native-windows';
+
 const darkColors = {
   background: '#000',
   //e.g. c01 no transparency, c01_05 5% transparency, c01_10 10% transparency, c01_50 50% transparency, c01_75 75% transparency in hex
@@ -102,8 +105,6 @@ const theme = {
     },
   },
   fontSizes: {
-    // Turn into e.g. {value: 0.25, get px() { return `${this.value * 16}px` }, get rem() { return `${this.value}rem` }}}
-
     xs: {
       value: 0.75,
       get px() {
@@ -161,4 +162,26 @@ const theme = {
   },
 };
 
-export { theme };
+/**
+ * React Native specific styles that are not parsed by styled-components
+ */
+const stylesheet = Platform.select<
+  StyleSheet.NamedStyles<{ topHighlight: unknown }>
+>({
+  windows: { topHighlight: {} },
+  default: {
+    topHighlight: {
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: 1,
+          blurRadius: 1,
+          color: 'rgba(255,255,255, 0.15)',
+          inset: true,
+        },
+      ],
+    },
+  },
+});
+
+export { theme, stylesheet };

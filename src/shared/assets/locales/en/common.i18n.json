@@ -3,5 +3,12 @@
   "home": "Home",
   "refresh": "Refresh",
   "shared": "Shared",
-  "personal": "Personal"
+  "personal": "Personal",
+  "areas": "Areas",
+  "workspace": "Workspace",
+  "tasks": "Tasks",
+  "files": "Files",
+  "recentActivities": "Recent Activities",
+  "pinnedFiles": "Pinned Files",
+  "quickUpload": "Quick Upload"
 }

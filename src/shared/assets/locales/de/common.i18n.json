@@ -3,5 +3,12 @@
   "home": "Startseite",
   "refresh": "Aktualisieren",
   "shared": "Geteilt",
-  "personal": "Persönlich"
+  "personal": "Persönlich",
+  "areas": "Bereiche",
+  "workspace": "Arbeitsbereich",
+  "tasks": "Aufgaben",
+  "files": "Dateien",
+  "recentActivities": "Neueste Aktivitäten",
+  "pinnedFiles": "Angepinnte Dateien",
+  "quickUpload": "Schnell-Upload"
 }

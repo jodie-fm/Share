@@ -1,7 +1,7 @@
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next/initReactI18next';
 import deCommon from '../../shared/assets/locales/de/common.i18n.json';
-import enCommon from '../../shared/assets/locales/de/common.i18n.json';
+import enCommon from '../../shared/assets/locales/en/common.i18n.json';
 
 const resources = {
   de: {

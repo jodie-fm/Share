@@ -1,7 +1,7 @@
 import React, { PropsWithChildren, useEffect, useState } from 'react';
 import styled, { css, DefaultTheme } from 'styled-components/native';
 import Text from '../Text/Text';
-import Icon from '../Icon/Icon';
+import Icon, { ExtendedIconProp } from '../Icon/Icon';
 import {
   Animated,
   PressableProps,
@@ -9,13 +9,13 @@ import {
   useAnimatedValue,
 } from 'react-native';
 import { Pressable } from 'react-native-windows';
-import { IconProp } from '@fortawesome/fontawesome-svg-core';
 import InsetShadow from '../InsetShadow/InsetShadow';
 import LoadingIcon from '../Loading/LoadingIcon';
+import { stylesheet } from '../../assets/styles/theme';
 
 type ButtonProps = PropsWithChildren<{
   /** Icon to be displayed in the button. If undefined, no icon will be shown */
-  icon?: IconProp;
+  icon?: ExtendedIconProp;
   /** Type of the button @default 'primary' */
   type?: 'primary' | 'transparent';
   /** Toggle `flex: 1` @default false */
@@ -105,17 +105,7 @@ const Style_Content = styled.View`
 `;
 
 const style = StyleSheet.create({
-  primary: {
-    boxShadow: [
-      {
-        offsetX: 0,
-        offsetY: 1,
-        blurRadius: 1,
-        color: 'rgba(255,255,255, 0.15)',
-        inset: true,
-      },
-    ],
-  },
+  primary: stylesheet.topHighlight,
   transparent: {},
 });
 

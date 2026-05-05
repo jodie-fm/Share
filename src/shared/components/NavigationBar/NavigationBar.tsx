@@ -10,9 +10,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const Style_NavigationBar = styled.View`
   height: 100%;
-  width: 25%;
+  flex: 0.25;
   max-width: 300px;
-  min-width: 200px;
+  min-width: 250px;
   border-right-width: 1px;
   ${({ theme }) => css`
     border-color: ${theme.colors.c01_10};
@@ -84,7 +84,7 @@ const NavigationBar = () => {
         </Text>
         <Button
           type="transparent"
-          icon="bars"
+          icon={isCollapsed ? 'sidebar-right' : 'sidebar-left'}
           onPress={() => setIsCollapsed(!isCollapsed)}
         />
       </Style_Branding>
@@ -98,7 +98,7 @@ const NavigationBar = () => {
         </Button>
         <Style_NavigationArea>
           <Text color="c01_30" fontSize="xs">
-            BEREICH
+            {t('areas').toUpperCase()}
           </Text>
           <Style_SwitchContainer>
             <InsetShadow top={false} isFullWidth>
@@ -112,6 +112,18 @@ const NavigationBar = () => {
               </Style_SwitchContent>
             </InsetShadow>
           </Style_SwitchContainer>
+        </Style_NavigationArea>
+
+        <Style_NavigationArea>
+          <Text color="c01_30" fontSize="xs">
+            {t('workspace').toUpperCase()}
+          </Text>
+          <Button icon="tasks" type="transparent" isFullWidth>
+            {t('tasks')}
+          </Button>
+          <Button icon={['far', 'file']} type="transparent" isFullWidth>
+            {t('files')}
+          </Button>
         </Style_NavigationArea>
       </Style_Navigation>
     </Style_NavigationBar>
