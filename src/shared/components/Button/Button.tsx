@@ -13,7 +13,7 @@ import InsetShadow from '../InsetShadow/InsetShadow';
 import LoadingIcon from '../Loading/LoadingIcon';
 import { stylesheet } from '../../assets/styles/theme';
 
-type ButtonProps = PropsWithChildren<{
+export type ButtonProps = PropsWithChildren<{
   /** Icon to be displayed in the button. If undefined, no icon will be shown */
   icon?: ExtendedIconProp;
   /** Type of the button @default 'primary' */

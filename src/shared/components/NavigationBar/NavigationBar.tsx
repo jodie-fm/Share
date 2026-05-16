@@ -5,11 +5,11 @@ import { useTranslation } from 'react-i18next';
 import Button from '../Button/Button';
 import { useNavigation } from '../../contexts/NavigationContext';
 import { AppRoutes } from '../../constants/AppRoutes';
-import InsetShadow from '../InsetShadow/InsetShadow';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Icon, { ExtendedIconProp } from '../Icon/Icon';
+import { View } from 'react-native';
 
 const Style_NavigationBar = styled.View`
-  height: 100%;
   flex: 0.25;
   max-width: 300px;
   min-width: 250px;
@@ -30,7 +30,7 @@ const Style_Branding = styled.View`
 `;
 
 const Style_Navigation = styled.View`
-  flex-direction: column;
+  flex: 1;
   ${({ theme }) => css`
     padding: ${theme.spacing.m.px};
     gap: ${theme.spacing.xl.px};
@@ -43,33 +43,44 @@ const Style_NavigationArea = styled.View`
   `}
 `;
 
-const Style_SwitchContainer = styled.View`
-  position: relative;
-  flex-direction: row;
-  overflow: hidden;
-  ${({ theme }) => css`
-    background-color: ${theme.colors.background};
-    border-radius: ${theme.spacing.m.px};
-    border-width: 1px;
-    border-color: ${theme.colors.c01_10};
-  `}
-`;
-
-const Style_SwitchContent = styled.View`
-  width: 100%;
-  flex-direction: row;
+const Style_UploadCardContainer = styled.View`
   align-items: center;
+  justify-content: center;
+  margin-top: auto;
   ${({ theme }) => css`
-    padding: ${theme.spacing.xs.px};
-    gap: ${theme.spacing.xs.px};
+    padding: ${theme.spacing.xl.px};
+    gap: ${theme.spacing.s.px};
+    border: 3px dashed ${theme.colors.c01_10};
+    border-radius: ${theme.spacing.xs.px};
   `}
 `;
 
 const NavigationBar = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const { currentRouteName } = useNavigation();
+  const { currentRouteName, navigate } = useNavigation();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+
+  const onClickRoute = (route: string) => {
+    console.debug('Navigate to', route);
+    navigate(route);
+  };
+
+  const routeButton = (
+    route: string,
+    icon: ExtendedIconProp,
+    children: React.ReactNode,
+  ) => (
+    <Button
+      icon={icon}
+      type={currentRouteName === route ? 'primary' : 'transparent'}
+      onPress={() => onClickRoute(route)}
+      isFullWidth
+    >
+      {children}
+    </Button>
+  );
+
   return (
     <Style_NavigationBar
       style={{
@@ -89,42 +100,23 @@ const NavigationBar = () => {
         />
       </Style_Branding>
       <Style_Navigation>
-        <Button
-          type={currentRouteName === AppRoutes.HOME ? 'primary' : 'transparent'}
-          icon={['far', 'home']}
-          isFullWidth
-        >
-          {t('home')}
-        </Button>
-        <Style_NavigationArea>
-          <Text color="c01_30" fontSize="xs">
-            {t('areas').toUpperCase()}
-          </Text>
-          <Style_SwitchContainer>
-            <InsetShadow top={false} isFullWidth>
-              <Style_SwitchContent>
-                <Button icon="globe" isFullWidth>
-                  {t('shared')}
-                </Button>
-                <Button icon={['far', 'user']} type="transparent" isFullWidth>
-                  {t('personal')}
-                </Button>
-              </Style_SwitchContent>
-            </InsetShadow>
-          </Style_SwitchContainer>
-        </Style_NavigationArea>
-
+        <View style={{ flexDirection: 'row' }}>
+          {routeButton(AppRoutes.HOME, ['far', 'home'], t('home'))}
+        </View>
         <Style_NavigationArea>
           <Text color="c01_30" fontSize="xs">
             {t('workspace').toUpperCase()}
           </Text>
-          <Button icon="tasks" type="transparent" isFullWidth>
-            {t('tasks')}
-          </Button>
-          <Button icon={['far', 'file']} type="transparent" isFullWidth>
-            {t('files')}
-          </Button>
+          {routeButton(AppRoutes.TASKS, 'tasks', t('tasks'))}
+          {routeButton(AppRoutes.LISTS, 'list', t('lists'))}
+          {routeButton(AppRoutes.FILES, ['far', 'file'], t('files'))}
         </Style_NavigationArea>
+        <Style_UploadCardContainer>
+          <Icon icon="cloud-upload" size="xl" color="c01" />
+          <Text fontSize="s" fontWeight="bold" color="c01_60">
+            {t('quickUpload')}
+          </Text>
+        </Style_UploadCardContainer>
       </Style_Navigation>
     </Style_NavigationBar>
   );

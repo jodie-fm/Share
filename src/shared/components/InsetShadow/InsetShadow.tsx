@@ -11,11 +11,11 @@ type StyleInsetShadowProps = {
 
 const Style_InsetShadow = styled(RNInsetShadow).attrs<StyleInsetShadowProps>(
   ({ theme, top, bottom, $isFullWidth }) => {
-    const offset = 2;
+    const offset = 1;
     return {
       shadowColor: theme.colors.c01,
-      shadowRadius: 4,
-      shadowOpacity: 0.15,
+      shadowRadius: 2,
+      shadowOpacity: 0.2,
       shadowOffset: top ? offset : -offset,
       bottom,
       left: false,
@@ -25,10 +25,6 @@ const Style_InsetShadow = styled(RNInsetShadow).attrs<StyleInsetShadowProps>(
         ${$isFullWidth &&
         css`
           flex: 1;
-        `}
-        ${top &&
-        css`
-          inset: -1px;
         `}
       `),
     };

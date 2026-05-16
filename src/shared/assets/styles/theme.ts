@@ -166,15 +166,26 @@ const theme = {
  * React Native specific styles that are not parsed by styled-components
  */
 const stylesheet = Platform.select<
-  StyleSheet.NamedStyles<{ topHighlight: unknown }>
+  StyleSheet.NamedStyles<{ topHighlight: unknown; bottomHighlight: unknown }>
 >({
-  windows: { topHighlight: {} },
+  windows: { topHighlight: {}, bottomHighlight: {} },
   default: {
     topHighlight: {
       boxShadow: [
         {
           offsetX: 0,
           offsetY: 1,
+          blurRadius: 1,
+          color: 'rgba(255,255,255, 0.15)',
+          inset: true,
+        },
+      ],
+    },
+    bottomHighlight: {
+      boxShadow: [
+        {
+          offsetX: 0,
+          offsetY: -1,
           blurRadius: 1,
           color: 'rgba(255,255,255, 0.15)',
           inset: true,

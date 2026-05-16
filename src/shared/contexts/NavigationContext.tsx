@@ -80,8 +80,6 @@ const NavigationProvider = <TRoutes extends Record<string, ReactNode>>({
     [history],
   );
 
-  console.log('NavigationContext: ', { route, history });
-
   return (
     <NavigationContext.Provider
       value={{

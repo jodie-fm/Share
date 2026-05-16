@@ -1,14 +1,15 @@
 {
   "appName": "Share",
+  "areas": "Bereiche",
+  "files": "Dateien",
   "home": "Startseite",
+  "lists": "Listen",
+  "personal": "Persönlich",
+  "pinnedFiles": "Angepinnte Dateien",
+  "quickUpload": "Schnell-Upload",
+  "recentActivities": "Neueste Aktivitäten",
   "refresh": "Aktualisieren",
   "shared": "Geteilt",
-  "personal": "Persönlich",
-  "areas": "Bereiche",
-  "workspace": "Arbeitsbereich",
   "tasks": "Aufgaben",
-  "files": "Dateien",
-  "recentActivities": "Neueste Aktivitäten",
-  "pinnedFiles": "Angepinnte Dateien",
-  "quickUpload": "Schnell-Upload"
+  "workspace": "Arbeitsbereich"
 }

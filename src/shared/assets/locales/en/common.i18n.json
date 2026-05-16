@@ -1,14 +1,15 @@
 {
   "appName": "Share",
+  "areas": "Areas",
+  "files": "Files",
   "home": "Home",
+  "lists": "Lists",
+  "personal": "Personal",
+  "pinnedFiles": "Pinned Files",
+  "quickUpload": "Quick Upload",
+  "recentActivities": "Recent Activities",
   "refresh": "Refresh",
   "shared": "Shared",
-  "personal": "Personal",
-  "areas": "Areas",
-  "workspace": "Workspace",
   "tasks": "Tasks",
-  "files": "Files",
-  "recentActivities": "Recent Activities",
-  "pinnedFiles": "Pinned Files",
-  "quickUpload": "Quick Upload"
+  "workspace": "Workspace"
 }
