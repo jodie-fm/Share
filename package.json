@@ -24,13 +24,13 @@
     "@wave909/react-native-inset-shadow": "^2.1.2",
     "add": "^2.0.6",
     "i18next": "^26.0.8",
-    "react": "19.1.1",
+    "react": "19.3.1",
     "react-i18next": "^17.0.6",
-    "react-native": "0.82.0",
+    "react-native": "0.85.3",
     "react-native-safe-area-context": "^5.5.2",
     "react-native-shadow-2": "^7.1.2",
     "react-native-svg": "^15.15.4",
-    "react-native-windows": "0.82.5",
+    "react-native-windows": "0.85.0",
     "styled-components": "^6.4.1",
     "yarn": "^1.22.22"
   },
@@ -41,11 +41,13 @@
     "@react-native-community/cli": "20.0.0",
     "@react-native-community/cli-platform-android": "20.0.0",
     "@react-native-community/cli-platform-ios": "20.0.0",
-    "@react-native/babel-preset": "0.82.0",
+    "@react-native/babel-preset": "0.85.3",
+    "@react-native/codegen": "0.85.3",
     "@react-native/eslint-config": "0.82.0",
-    "@react-native/metro-config": "0.82.0",
+    "@react-native/jest-preset": "0.85.3",
+    "@react-native/metro-config": "0.85",
     "@react-native/typescript-config": "0.82.0",
-    "@rnx-kit/jest-preset": "^0.1.17",
+    "@rnx-kit/jest-preset": "^0.3.1",
     "@types/add": "^2",
     "@types/jest": "^29.5.13",
     "@types/react": "^19.1.1",
@@ -70,5 +72,6 @@
       "namespace": "Share",
       "template": "cpp-app"
     }
-  }
+  },
+  "packageManager": "yarn@4.18.1"
 }

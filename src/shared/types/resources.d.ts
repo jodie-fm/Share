@@ -6,11 +6,14 @@ export default interface Resources {
     files: 'Files';
     home: 'Home';
     lists: 'Lists';
+    local: 'Local';
     personal: 'Personal';
     pinnedFiles: 'Pinned Files';
     quickUpload: 'Quick Upload';
     recentActivities: 'Recent Activities';
     refresh: 'Refresh';
+    remote: 'Remote';
+    sendFiles: 'Send File(s)';
     shared: 'Shared';
     tasks: 'Tasks';
     workspace: 'Workspace';

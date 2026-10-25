@@ -3,8 +3,10 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    ".vscode/src/core/App.tsx",
     "react-native.config.js"
   ],
+  "compilerOptions": {
+    "types": ["jest"]
+  },
   "exclude": ["**/node_modules", "**/Pods"]
 }

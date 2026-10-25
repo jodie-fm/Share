@@ -7,16 +7,17 @@ import { useNavigation } from '../../contexts/NavigationContext';
 import { AppRoutes } from '../../constants/AppRoutes';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon, { ExtendedIconProp } from '../Icon/Icon';
-import { View } from 'react-native';
 
-const Style_NavigationBar = styled.View`
-  flex: 0.25;
-  max-width: 300px;
-  min-width: 250px;
+const Style_NavigationBar = styled.View<{ $isCollapsed: boolean }>`
   border-right-width: 1px;
-  ${({ theme }) => css`
+  ${({ theme, $isCollapsed }) => css`
     border-color: ${theme.colors.c01_10};
     background-color: ${theme.colors.c01_03};
+    ${!$isCollapsed && css`
+          flex: 0.25;
+          max-width: 300px;
+          min-width: 250px;
+        `}
   `}
 `;
 
@@ -77,12 +78,13 @@ const NavigationBar = () => {
       onPress={() => onClickRoute(route)}
       isFullWidth
     >
-      {children}
+      {!isCollapsed && children}
     </Button>
   );
 
   return (
     <Style_NavigationBar
+      $isCollapsed={isCollapsed}
       style={{
         paddingTop: insets.top,
         paddingLeft: insets.left,
@@ -90,9 +92,11 @@ const NavigationBar = () => {
       }}
     >
       <Style_Branding>
-        <Text fontSize="xxl" color="c01_60" fontWeight={100}>
-          {t('appName').toLowerCase()}
-        </Text>
+        {!isCollapsed && (
+          <Text fontSize="xxl" color="c01_60" fontWeight={100}>
+            {t('appName').toLowerCase()}
+          </Text>
+        )}
         <Button
           type="transparent"
           icon={isCollapsed ? 'sidebar-right' : 'sidebar-left'}
@@ -100,23 +104,20 @@ const NavigationBar = () => {
         />
       </Style_Branding>
       <Style_Navigation>
-        <View style={{ flexDirection: 'row' }}>
-          {routeButton(AppRoutes.HOME, ['far', 'home'], t('home'))}
-        </View>
         <Style_NavigationArea>
-          <Text color="c01_30" fontSize="xs">
-            {t('workspace').toUpperCase()}
-          </Text>
+          {routeButton(AppRoutes.HOME, 'home', t('home'))}
           {routeButton(AppRoutes.TASKS, 'tasks', t('tasks'))}
           {routeButton(AppRoutes.LISTS, 'list', t('lists'))}
           {routeButton(AppRoutes.FILES, ['far', 'file'], t('files'))}
         </Style_NavigationArea>
-        <Style_UploadCardContainer>
+        {!isCollapsed && (
+          <Style_UploadCardContainer>
           <Icon icon="cloud-upload" size="xl" color="c01" />
           <Text fontSize="s" fontWeight="bold" color="c01_60">
             {t('quickUpload')}
           </Text>
-        </Style_UploadCardContainer>
+          </Style_UploadCardContainer>
+        )}
       </Style_Navigation>
     </Style_NavigationBar>
   );

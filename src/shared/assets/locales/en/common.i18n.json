@@ -4,12 +4,15 @@
   "files": "Files",
   "home": "Home",
   "lists": "Lists",
+  "local": "Local",
   "personal": "Personal",
   "pinnedFiles": "Pinned Files",
   "quickUpload": "Quick Upload",
   "recentActivities": "Recent Activities",
   "refresh": "Refresh",
   "shared": "Shared",
+  "remote": "Remote",
+  "sendFiles": "Send File(s)",
   "tasks": "Tasks",
   "workspace": "Workspace"
 }
