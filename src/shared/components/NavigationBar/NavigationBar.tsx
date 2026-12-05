@@ -6,18 +6,19 @@ import Button from '../Button/Button';
 import { useNavigation } from '../../contexts/NavigationContext';
 import { AppRoutes } from '../../constants/AppRoutes';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Icon, { ExtendedIconProp } from '../Icon/Icon';
+import { ExtendedIconProp } from '../Icon/Icon';
 
 const Style_NavigationBar = styled.View<{ $isCollapsed: boolean }>`
   border-right-width: 1px;
   ${({ theme, $isCollapsed }) => css`
     border-color: ${theme.colors.c01_10};
     background-color: ${theme.colors.c01_03};
-    ${!$isCollapsed && css`
-          flex: 0.25;
-          max-width: 300px;
-          min-width: 250px;
-        `}
+    ${!$isCollapsed &&
+    css`
+      width: 25%;
+      max-width: 300px;
+      min-width: 200px;
+    `}
   `}
 `;
 
@@ -41,18 +42,6 @@ const Style_Navigation = styled.View`
 const Style_NavigationArea = styled.View`
   ${({ theme }) => css`
     gap: ${theme.spacing.xs.px};
-  `}
-`;
-
-const Style_UploadCardContainer = styled.View`
-  align-items: center;
-  justify-content: center;
-  margin-top: auto;
-  ${({ theme }) => css`
-    padding: ${theme.spacing.xl.px};
-    gap: ${theme.spacing.s.px};
-    border: 3px dashed ${theme.colors.c01_10};
-    border-radius: ${theme.spacing.xs.px};
   `}
 `;
 
@@ -110,14 +99,6 @@ const NavigationBar = () => {
           {routeButton(AppRoutes.LISTS, 'list', t('lists'))}
           {routeButton(AppRoutes.FILES, ['far', 'file'], t('files'))}
         </Style_NavigationArea>
-        {!isCollapsed && (
-          <Style_UploadCardContainer>
-          <Icon icon="cloud-upload" size="xl" color="c01" />
-          <Text fontSize="s" fontWeight="bold" color="c01_60">
-            {t('quickUpload')}
-          </Text>
-          </Style_UploadCardContainer>
-        )}
       </Style_Navigation>
     </Style_NavigationBar>
   );

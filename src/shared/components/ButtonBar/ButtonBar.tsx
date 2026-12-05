@@ -22,6 +22,7 @@ const Style_SwitchContainer = styled.View`
 const Style_SwitchContent = styled.View`
   width: 100%;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   ${({ theme }) => css`
     padding: ${theme.spacing.xs.px};
