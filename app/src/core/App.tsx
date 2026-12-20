@@ -22,7 +22,6 @@ import { fab } from '@fortawesome/free-brands-svg-icons';
 import { far } from '@fortawesome/free-regular-svg-icons';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import { AppRoutes } from '../shared/constants/AppRoutes';
-import Tasks from '../features/Tasks/Tasks';
 
 const Style_App = styled.View`
   flex-direction: row;
@@ -54,7 +53,6 @@ function App() {
             defaultRoute={AppRoutes.HOME}
             routes={{
               [AppRoutes.HOME]: <Home />,
-              [AppRoutes.TASKS]: <Tasks />,
             }}
           >
             <AppContent />

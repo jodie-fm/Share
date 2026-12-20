@@ -45,6 +45,14 @@ const Style_NavigationArea = styled.View`
   `}
 `;
 
+const Style_Seperator = styled.View`
+  height: 1px;
+  ${({ theme }) => css`
+    background-color: ${theme.colors.c01_10};
+    margin: ${theme.spacing.xs.px} 0;
+  `}
+`;
+
 const NavigationBar = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const { currentRouteName, navigate } = useNavigation();
@@ -95,6 +103,7 @@ const NavigationBar = () => {
       <Style_Navigation>
         <Style_NavigationArea>
           {routeButton(AppRoutes.HOME, 'home', t('home'))}
+          <Style_Seperator />
           {routeButton(AppRoutes.TASKS, 'tasks', t('tasks'))}
           {routeButton(AppRoutes.LISTS, 'list', t('lists'))}
           {routeButton(AppRoutes.FILES, ['far', 'file'], t('files'))}
