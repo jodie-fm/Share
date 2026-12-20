@@ -16,6 +16,7 @@ function normalizePathDrive(p) {
 const rnwPath = normalizePathDrive(fs.realpathSync(
   path.resolve(require.resolve('react-native-windows/package.json'), '..'),
 ));
+const workspaceRoot = normalizePathDrive(path.resolve(__dirname, '..'));
 
 //
 
@@ -27,6 +28,7 @@ const rnwPath = normalizePathDrive(fs.realpathSync(
  */
 
 const config = {
+  watchFolders: [workspaceRoot],
   //
   resolver: {
     blockList: [
