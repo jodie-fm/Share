@@ -9,6 +9,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Share", "Share\Share.vcxpro
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RNSVG", "..\..\node_modules\react-native-svg\windows\RNSVG\RNSVG.vcxproj", "{7ACF84EC-EFBA-4043-8E14-40B159508902}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FilePicker", "..\..\node_modules\@share\file-picker\windows\FilePicker\FilePicker.vcxproj", "{31025B97-E569-429E-A4CB-928A6C4D1CC9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -67,6 +69,18 @@ Global
 		{7ACF84EC-EFBA-4043-8E14-40B159508902}.Release|x86.Build.0 = Release|Win32
 		{7ACF84EC-EFBA-4043-8E14-40B159508902}.Release|ARM64.ActiveCfg = Release|ARM64
 		{7ACF84EC-EFBA-4043-8E14-40B159508902}.Release|ARM64.Build.0 = Release|ARM64
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Debug|x64.ActiveCfg = Debug|x64
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Debug|x64.Build.0 = Debug|x64
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Debug|x86.ActiveCfg = Debug|Win32
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Debug|x86.Build.0 = Debug|Win32
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Debug|ARM64.Build.0 = Debug|ARM64
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Release|x64.ActiveCfg = Release|x64
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Release|x64.Build.0 = Release|x64
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Release|x86.ActiveCfg = Release|Win32
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Release|x86.Build.0 = Release|Win32
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Release|ARM64.ActiveCfg = Release|ARM64
+		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Release|ARM64.Build.0 = Release|ARM64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -141,6 +141,16 @@
           "Microsoft.WindowsAppSDK.InteractiveExperiences": "1.8.260430001"
         }
       },
+      "filepicker": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.ReactNative": "[0.85.4, )",
+          "Microsoft.ReactNative.Cxx": "[0.85.4, )",
+          "Microsoft.VCRTForwarders.140": "[1.0.2-rc, )",
+          "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
+          "boost": "[1.84.0, )"
+        }
+      },
       "rnsvg": {
         "type": "Project",
         "dependencies": {
@@ -154,6 +164,7 @@
       "share": {
         "type": "Project",
         "dependencies": {
+          "FilePicker": "[1.0.0, )",
           "Microsoft.JavaScript.Hermes": "[0.0.0-2608.12001-35d34796, )",
           "Microsoft.ReactNative": "[0.85.0, )",
           "Microsoft.ReactNative.Cxx": "[0.85.0, )",

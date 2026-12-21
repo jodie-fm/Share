@@ -1,4 +1,5 @@
 {
   "name": "Share",
-  "displayName": "Share"
+  "displayName": "Share",
+  "backgroundColor": "#ffffff"
 }

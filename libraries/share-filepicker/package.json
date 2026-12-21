@@ -1,0 +1,44 @@
+{
+  "name": "@share/file-picker",
+  "version": "0.0.0",
+  "description": "Custom package to pick files on windows",
+  "main": "src/index",
+  "codegenConfig": {
+    "name": "RNFilePickerSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "includesGeneratedCode": true,
+    "windows": {
+      "namespace": "FilePickerCodegen",
+      "outputDirectory": "windows/FilePicker/codegen",
+      "separateDataTypes": true
+    }
+  },
+  "author": " <> ()",
+  "license": "UNLICENSED",
+  "homepage": "#readme",
+  "create-react-native-library": {
+    "type": "turbo-module",
+    "languages": "kotlin-objc",
+    "version": "0.48.9"
+  },
+  "devDependencies": {
+    "@react-native-community/cli": "latest",
+    "react-native-windows": "0.85.4"
+  },
+  "peerDependencies": {
+    "react-native-windows": "*"
+  },
+  "react-native-windows": {
+    "init-windows": {
+      "name": "FilePicker",
+      "namespace": "FilePicker",
+      "template": "cpp-lib"
+    }
+  },
+  "dependencies": {
+    "@types/react": "19.3.4",
+    "react": "19.2.3",
+    "react-native": "0.85.3"
+  }
+}
