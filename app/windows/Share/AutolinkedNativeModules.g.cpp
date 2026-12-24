@@ -9,6 +9,9 @@
 // Includes from react-native-svg
 #include <winrt/RNSVG.h>
 
+// Includes from react-native-zeroconf
+#include <winrt/RNZeroconf.h>
+
 namespace winrt::Microsoft::ReactNative
 {
 
@@ -18,6 +21,8 @@ void RegisterAutolinkedNativeModulePackages(winrt::Windows::Foundation::Collecti
     packageProviders.Append(winrt::FilePicker::ReactPackageProvider());
     // IReactPackageProviders from react-native-svg
     packageProviders.Append(winrt::RNSVG::ReactPackageProvider());
+    // IReactPackageProviders from react-native-zeroconf
+    packageProviders.Append(winrt::RNZeroconf::ReactPackageProvider());
 }
 
 }

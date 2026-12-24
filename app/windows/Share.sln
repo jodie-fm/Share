@@ -11,6 +11,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RNSVG", "..\..\node_modules
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "FilePicker", "..\..\node_modules\@share\file-picker\windows\FilePicker\FilePicker.vcxproj", "{31025B97-E569-429E-A4CB-928A6C4D1CC9}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RNZeroconf", "..\..\node_modules\react-native-zeroconf\windows\RNZeroconf\RNZeroconf.vcxproj", "{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -81,6 +83,18 @@ Global
 		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Release|x86.Build.0 = Release|Win32
 		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Release|ARM64.ActiveCfg = Release|ARM64
 		{31025B97-E569-429E-A4CB-928A6C4D1CC9}.Release|ARM64.Build.0 = Release|ARM64
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Debug|x64.ActiveCfg = Debug|x64
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Debug|x64.Build.0 = Debug|x64
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Debug|x86.ActiveCfg = Debug|Win32
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Debug|x86.Build.0 = Debug|Win32
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Debug|ARM64.Build.0 = Debug|ARM64
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Release|x64.ActiveCfg = Release|x64
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Release|x64.Build.0 = Release|x64
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Release|x86.ActiveCfg = Release|Win32
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Release|x86.Build.0 = Release|Win32
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Release|ARM64.ActiveCfg = Release|ARM64
+		{9C9B6A6C-3DC5-494E-BABF-9C841E7F0176}.Release|ARM64.Build.0 = Release|ARM64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

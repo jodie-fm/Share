@@ -15,6 +15,8 @@ import { fab } from '@fortawesome/free-brands-svg-icons';
 import { far } from '@fortawesome/free-regular-svg-icons';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import { AppRoutes } from '../shared/constants/AppRoutes';
+import Zeroconf from 'react-native-zeroconf';
+import { useEffect } from 'react';
 
 const Style_App = styled.View`
   flex-direction: row;
@@ -36,6 +38,32 @@ library.add(fab, far, fas);
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
+
+  useEffect(() => {
+    const zeroconf = new Zeroconf();
+    let name: string | undefined;
+    (async () => {
+      try {
+        const service = await zeroconf.publishService({
+          type: 'http',
+          protocol: 'tcp',
+          name: 'Share',
+          port: 8080,
+          txt: { path: '/api', version: '1.0' },
+        });
+        name = service.name;
+        console.log(`Advertised as ${service.name}`);
+      } catch (error) {
+        console.warn(error);
+      }
+    })();
+    return () => {
+      if (name) {
+        zeroconf.unpublishService(name);
+        console.log(`Unpublished service ${name}`);
+      }
+    };
+  }, []);
 
   return (
     <ThemeProvider theme={_theme}>

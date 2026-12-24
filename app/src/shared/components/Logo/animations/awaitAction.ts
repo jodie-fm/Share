@@ -23,12 +23,14 @@ const awaitAction = ({
         toValue,
         duration,
         useNativeDriver: false,
+        isInteraction: true,
         easing: defaultBezier,
       }),
     );
 
   return Animated.parallel(
     animateBezier([opacityBottomFill, opacityBottomOutline, scaleBase], 0.5),
+    { stopTogether: false }
   );
 };
 

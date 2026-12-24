@@ -16,17 +16,17 @@
       },
       "Microsoft.ReactNative": {
         "type": "Direct",
-        "requested": "[0.85.0, )",
-        "resolved": "0.85.0",
-        "contentHash": "B8cad8WfsNlrSvCGxDBmfpNHwMV/Z9bTOU7OWCosrmc4yObh5R+c8SGGtp9PsAH8+E8MS7PywJcGgwfqreYlng=="
+        "requested": "[0.85.4, )",
+        "resolved": "0.85.4",
+        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
       },
       "Microsoft.ReactNative.Cxx": {
         "type": "Direct",
-        "requested": "[0.85.0, )",
-        "resolved": "0.85.0",
-        "contentHash": "rl2EJmg8kvaB0xzKRkM4nh79AZjjQE29FXaQyhqabWEU0sP+Kp03RQiiEZhI4/Zk9hwHaRt+GgGmG0+atjwiDA==",
+        "requested": "[0.85.4, )",
+        "resolved": "0.85.4",
+        "contentHash": "aBNRH/F1SsUC+H/0VPH0+DdVVkOMMk3/tZdHcMBFfwbIeaoBQcn3HcXT5ublAdS6qms25FGRQ29yFTLXvH4FzQ==",
         "dependencies": {
-          "Microsoft.ReactNative": "0.85.0"
+          "Microsoft.ReactNative": "0.85.4"
         }
       },
       "Microsoft.VCRTForwarders.140": {
@@ -165,8 +165,18 @@
       "rnsvg": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.ReactNative": "[0.85.0, )",
-          "Microsoft.ReactNative.Cxx": "[0.85.0, )",
+          "Microsoft.ReactNative": "[0.85.4, )",
+          "Microsoft.ReactNative.Cxx": "[0.85.4, )",
+          "Microsoft.VCRTForwarders.140": "[1.0.2-rc, )",
+          "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
+          "boost": "[1.84.0, )"
+        }
+      },
+      "rnzeroconf": {
+        "type": "Project",
+        "dependencies": {
+          "Microsoft.ReactNative": "[0.85.4, )",
+          "Microsoft.ReactNative.Cxx": "[0.85.4, )",
           "Microsoft.VCRTForwarders.140": "[1.0.2-rc, )",
           "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
           "boost": "[1.84.0, )"
@@ -176,9 +186,9 @@
     "native,Version=v0.0/win": {
       "Microsoft.ReactNative": {
         "type": "Direct",
-        "requested": "[0.85.0, )",
-        "resolved": "0.85.0",
-        "contentHash": "B8cad8WfsNlrSvCGxDBmfpNHwMV/Z9bTOU7OWCosrmc4yObh5R+c8SGGtp9PsAH8+E8MS7PywJcGgwfqreYlng=="
+        "requested": "[0.85.4, )",
+        "resolved": "0.85.4",
+        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
       },
       "Microsoft.VCRTForwarders.140": {
         "type": "Direct",
@@ -204,9 +214,9 @@
     "native,Version=v0.0/win-arm64": {
       "Microsoft.ReactNative": {
         "type": "Direct",
-        "requested": "[0.85.0, )",
-        "resolved": "0.85.0",
-        "contentHash": "B8cad8WfsNlrSvCGxDBmfpNHwMV/Z9bTOU7OWCosrmc4yObh5R+c8SGGtp9PsAH8+E8MS7PywJcGgwfqreYlng=="
+        "requested": "[0.85.4, )",
+        "resolved": "0.85.4",
+        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
       },
       "Microsoft.VCRTForwarders.140": {
         "type": "Direct",
@@ -232,9 +242,9 @@
     "native,Version=v0.0/win-x64": {
       "Microsoft.ReactNative": {
         "type": "Direct",
-        "requested": "[0.85.0, )",
-        "resolved": "0.85.0",
-        "contentHash": "B8cad8WfsNlrSvCGxDBmfpNHwMV/Z9bTOU7OWCosrmc4yObh5R+c8SGGtp9PsAH8+E8MS7PywJcGgwfqreYlng=="
+        "requested": "[0.85.4, )",
+        "resolved": "0.85.4",
+        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
       },
       "Microsoft.VCRTForwarders.140": {
         "type": "Direct",
@@ -260,9 +270,9 @@
     "native,Version=v0.0/win-x86": {
       "Microsoft.ReactNative": {
         "type": "Direct",
-        "requested": "[0.85.0, )",
-        "resolved": "0.85.0",
-        "contentHash": "B8cad8WfsNlrSvCGxDBmfpNHwMV/Z9bTOU7OWCosrmc4yObh5R+c8SGGtp9PsAH8+E8MS7PywJcGgwfqreYlng=="
+        "requested": "[0.85.4, )",
+        "resolved": "0.85.4",
+        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
       },
       "Microsoft.VCRTForwarders.140": {
         "type": "Direct",
