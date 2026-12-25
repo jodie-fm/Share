@@ -11,8 +11,6 @@ import { Animated } from 'react-native';
 import { useAnimatedValue } from 'react-native-windows';
 import indefiniteAction from './animations/indefiniteAction';
 import awaitAction from './animations/awaitAction';
-// import StaticServer from '@dr.pogodin/react-native-static-server';
-// import fs from '@dr.pogodin/react-native-fs';
 
 type LogoProps = {
   /** The current state of the logo animation. @default 'idle' */

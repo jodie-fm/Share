@@ -2,11 +2,18 @@
   "name": "Share",
   "private": true,
   "packageManager": "yarn@4.10.3",
+  "scripts": {
+    "start": "nx run @share/app:windows",
+    "build:windows": "nx run @share/app:windows --release --no-launch --no-deploy"
+  },
   "resolutions": {
     "styled-components": "^6"
   },
   "workspaces": [
     "app",
     "libraries/*"
-  ]
+  ],
+  "devDependencies": {
+    "nx": "24.2.1"
+  }
 }

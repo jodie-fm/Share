@@ -19,34 +19,6 @@
           "Microsoft.WindowsAppSDK.WinUI": "[1.8.260505002]"
         }
       },
-      "boost": {
-        "type": "Transitive",
-        "resolved": "1.84.0",
-        "contentHash": "4el2YP3cNJDVFPdzOso+LxGvdWP2rHxML4siq8VdonNypW2m4q503tHfCj6vK0L1UfxioE2hpFGb4ITEua73tg=="
-      },
-      "Microsoft.JavaScript.Hermes": {
-        "type": "Transitive",
-        "resolved": "0.0.0-2608.12001-35d34796",
-        "contentHash": "6EirG0swfzCbfajtXtUUUFJJqi0yYzYOMRjkx0XcLB1a8qYjAhRcFdAfsNDvxPbs0ErI+6++EjBZquf3YFQZDA=="
-      },
-      "Microsoft.ReactNative": {
-        "type": "Transitive",
-        "resolved": "0.85.4",
-        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
-      },
-      "Microsoft.ReactNative.Cxx": {
-        "type": "Transitive",
-        "resolved": "0.85.4",
-        "contentHash": "aBNRH/F1SsUC+H/0VPH0+DdVVkOMMk3/tZdHcMBFfwbIeaoBQcn3HcXT5ublAdS6qms25FGRQ29yFTLXvH4FzQ==",
-        "dependencies": {
-          "Microsoft.ReactNative": "0.85.4"
-        }
-      },
-      "Microsoft.VCRTForwarders.140": {
-        "type": "Transitive",
-        "resolved": "1.0.2-rc",
-        "contentHash": "/r+sjtEeCIGyDhobIZ5hSmYhC/dSyGZxf1SxYJpElUhB0LMCktOMFs9gXrauXypIFECpVynNyVjAmJt6hjJ5oQ=="
-      },
       "Microsoft.Web.WebView2": {
         "type": "Transitive",
         "resolved": "1.0.3179.45",
@@ -142,61 +114,24 @@
         }
       },
       "filepicker": {
-        "type": "Project",
-        "dependencies": {
-          "Microsoft.ReactNative": "[0.85.4, )",
-          "Microsoft.ReactNative.Cxx": "[0.85.4, )",
-          "Microsoft.VCRTForwarders.140": "[1.0.2-rc, )",
-          "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
-          "boost": "[1.84.0, )"
-        }
+        "type": "Project"
       },
       "rnsvg": {
-        "type": "Project",
-        "dependencies": {
-          "Microsoft.ReactNative": "[0.85.4, )",
-          "Microsoft.ReactNative.Cxx": "[0.85.4, )",
-          "Microsoft.VCRTForwarders.140": "[1.0.2-rc, )",
-          "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
-          "boost": "[1.84.0, )"
-        }
+        "type": "Project"
       },
       "rnzeroconf": {
-        "type": "Project",
-        "dependencies": {
-          "Microsoft.ReactNative": "[0.85.4, )",
-          "Microsoft.ReactNative.Cxx": "[0.85.4, )",
-          "Microsoft.VCRTForwarders.140": "[1.0.2-rc, )",
-          "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
-          "boost": "[1.84.0, )"
-        }
+        "type": "Project"
       },
       "share": {
         "type": "Project",
         "dependencies": {
           "FilePicker": "[1.0.0, )",
-          "Microsoft.JavaScript.Hermes": "[0.0.0-2608.12001-35d34796, )",
-          "Microsoft.ReactNative": "[0.85.4, )",
-          "Microsoft.ReactNative.Cxx": "[0.85.4, )",
-          "Microsoft.VCRTForwarders.140": "[1.0.2-rc, )",
-          "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
           "RNSVG": "[1.0.0, )",
-          "RNZeroconf": "[1.0.0, )",
-          "boost": "[1.84.0, )"
+          "RNZeroconf": "[1.0.0, )"
         }
       }
     },
     "UAP,Version=v10.0.17763/win10-arm": {
-      "Microsoft.ReactNative": {
-        "type": "Transitive",
-        "resolved": "0.85.4",
-        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
-      },
-      "Microsoft.VCRTForwarders.140": {
-        "type": "Transitive",
-        "resolved": "1.0.2-rc",
-        "contentHash": "/r+sjtEeCIGyDhobIZ5hSmYhC/dSyGZxf1SxYJpElUhB0LMCktOMFs9gXrauXypIFECpVynNyVjAmJt6hjJ5oQ=="
-      },
       "Microsoft.Web.WebView2": {
         "type": "Transitive",
         "resolved": "1.0.3179.45",
@@ -213,16 +148,6 @@
       }
     },
     "UAP,Version=v10.0.17763/win10-arm-aot": {
-      "Microsoft.ReactNative": {
-        "type": "Transitive",
-        "resolved": "0.85.4",
-        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
-      },
-      "Microsoft.VCRTForwarders.140": {
-        "type": "Transitive",
-        "resolved": "1.0.2-rc",
-        "contentHash": "/r+sjtEeCIGyDhobIZ5hSmYhC/dSyGZxf1SxYJpElUhB0LMCktOMFs9gXrauXypIFECpVynNyVjAmJt6hjJ5oQ=="
-      },
       "Microsoft.Web.WebView2": {
         "type": "Transitive",
         "resolved": "1.0.3179.45",
@@ -239,16 +164,6 @@
       }
     },
     "UAP,Version=v10.0.17763/win10-arm64-aot": {
-      "Microsoft.ReactNative": {
-        "type": "Transitive",
-        "resolved": "0.85.4",
-        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
-      },
-      "Microsoft.VCRTForwarders.140": {
-        "type": "Transitive",
-        "resolved": "1.0.2-rc",
-        "contentHash": "/r+sjtEeCIGyDhobIZ5hSmYhC/dSyGZxf1SxYJpElUhB0LMCktOMFs9gXrauXypIFECpVynNyVjAmJt6hjJ5oQ=="
-      },
       "Microsoft.Web.WebView2": {
         "type": "Transitive",
         "resolved": "1.0.3179.45",
@@ -265,16 +180,6 @@
       }
     },
     "UAP,Version=v10.0.17763/win10-x64": {
-      "Microsoft.ReactNative": {
-        "type": "Transitive",
-        "resolved": "0.85.4",
-        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
-      },
-      "Microsoft.VCRTForwarders.140": {
-        "type": "Transitive",
-        "resolved": "1.0.2-rc",
-        "contentHash": "/r+sjtEeCIGyDhobIZ5hSmYhC/dSyGZxf1SxYJpElUhB0LMCktOMFs9gXrauXypIFECpVynNyVjAmJt6hjJ5oQ=="
-      },
       "Microsoft.Web.WebView2": {
         "type": "Transitive",
         "resolved": "1.0.3179.45",
@@ -291,16 +196,6 @@
       }
     },
     "UAP,Version=v10.0.17763/win10-x64-aot": {
-      "Microsoft.ReactNative": {
-        "type": "Transitive",
-        "resolved": "0.85.4",
-        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
-      },
-      "Microsoft.VCRTForwarders.140": {
-        "type": "Transitive",
-        "resolved": "1.0.2-rc",
-        "contentHash": "/r+sjtEeCIGyDhobIZ5hSmYhC/dSyGZxf1SxYJpElUhB0LMCktOMFs9gXrauXypIFECpVynNyVjAmJt6hjJ5oQ=="
-      },
       "Microsoft.Web.WebView2": {
         "type": "Transitive",
         "resolved": "1.0.3179.45",
@@ -317,16 +212,6 @@
       }
     },
     "UAP,Version=v10.0.17763/win10-x86": {
-      "Microsoft.ReactNative": {
-        "type": "Transitive",
-        "resolved": "0.85.4",
-        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
-      },
-      "Microsoft.VCRTForwarders.140": {
-        "type": "Transitive",
-        "resolved": "1.0.2-rc",
-        "contentHash": "/r+sjtEeCIGyDhobIZ5hSmYhC/dSyGZxf1SxYJpElUhB0LMCktOMFs9gXrauXypIFECpVynNyVjAmJt6hjJ5oQ=="
-      },
       "Microsoft.Web.WebView2": {
         "type": "Transitive",
         "resolved": "1.0.3179.45",
@@ -343,16 +228,6 @@
       }
     },
     "UAP,Version=v10.0.17763/win10-x86-aot": {
-      "Microsoft.ReactNative": {
-        "type": "Transitive",
-        "resolved": "0.85.4",
-        "contentHash": "AUpkeJI/gYmunPK+DTZHe577goHdDA1bg26zhBUrjmWz937C106W8zaHJ8XwPDIxFbZd+q1mfFV8NQW+5bPkfw=="
-      },
-      "Microsoft.VCRTForwarders.140": {
-        "type": "Transitive",
-        "resolved": "1.0.2-rc",
-        "contentHash": "/r+sjtEeCIGyDhobIZ5hSmYhC/dSyGZxf1SxYJpElUhB0LMCktOMFs9gXrauXypIFECpVynNyVjAmJt6hjJ5oQ=="
-      },
       "Microsoft.Web.WebView2": {
         "type": "Transitive",
         "resolved": "1.0.3179.45",

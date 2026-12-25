@@ -1,4 +1,4 @@
-import { StatusBar, useColorScheme } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import {
   NavigationProvider,
@@ -16,7 +16,8 @@ import { far } from '@fortawesome/free-regular-svg-icons';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import { AppRoutes } from '../shared/constants/AppRoutes';
 import Zeroconf from 'react-native-zeroconf';
-import { useEffect, useState } from 'react';
+import { LayoutChangeEvent, StatusBar, useColorScheme } from 'react-native';
+import { AppProvider } from '../shared/contexts/AppContext';
 
 const Style_App = styled.View`
   flex-direction: row;
@@ -31,7 +32,7 @@ const Style_Route = styled.View`
   flex-direction: column;
   ${({ theme }) => css`
     padding: ${theme.spacing.xl.px};
-    /* gap: ${theme.spacing.m.px}; */
+    gap: ${theme.spacing.m.px};
   `}
 `;
 
@@ -87,16 +88,20 @@ function App() {
 }
 
 function AppContent() {
+  const [appLayout, setAppLayout] =
+    useState<LayoutChangeEvent['nativeEvent']['layout']>();
   const { Route } = useNavigation();
   //const safeAreaInsets = useSafeAreaInsets();
 
   return (
-    <Style_App>
-      <NavigationBar />
-      <Style_Route>
-        <Route />
-      </Style_Route>
-    </Style_App>
+    <AppProvider appLayout={appLayout}>
+      <Style_App onLayout={d => setAppLayout(d.nativeEvent.layout)}>
+        <NavigationBar />
+        <Style_Route>
+          <Route />
+        </Style_Route>
+      </Style_App>
+    </AppProvider>
   );
 }
 

@@ -9,8 +9,7 @@
     "postinstall": "patch-package",
     "start": "react-native start",
     "test": "jest",
-    "windows": "npx @react-native-community/cli run-windows",
-    "windows:logging": "set CL=/Zm200 %CL% && react-native run-windows --logging --msbuildprops UseMultiToolTask=false,CL_MPCount=1",
+    "windows": "npx @react-native-community/cli run-windows --no-telemetry --logging",
     "test:windows": "jest --config jest.config.windows.js"
   },
   "dependencies": {

@@ -9,21 +9,26 @@ import { useZeroconf } from 'react-native-zeroconf';
 import Card from '../../shared/components/Card/Card';
 import Text from '../../shared/components/Text/Text';
 import { Easing, useAnimatedValue, Animated } from 'react-native';
+import useBreakpoint from '../../shared/hooks/useBreakpoint';
 
 type HomeProps = {
   /** The host name of the current device, if available */
   myHost: string | undefined;
 };
 
-const Style_Content = styled.View`
+const Style_Content = styled.View<{ $breakpoint: boolean }>`
   position: relative;
   flex: 1;
-  flex-direction: row;
-  flex-wrap: wrap;
+  ${({ $breakpoint: $breakpoint }) => $breakpoint ? css`
+    flex-direction: row;
+  `: css`
+    flex-direction: column;
+  `}
 `;
 
 const Style_LogoContainer = styled(Animated.View)`
   height: 100%;
+  width: 100%;
   /* width: 100%; */
   flex: 1;
   flex-direction: column;
@@ -31,6 +36,7 @@ const Style_LogoContainer = styled(Animated.View)`
   align-items: center;
   align-self: center;
   /* max-height: 800px; */
+  min-height: 100px;
   min-width: 300px;
   overflow: hidden;
   ${({ theme }) => css`
@@ -47,15 +53,19 @@ const Style_Actions = styled.View`
   `}
 `;
 
-const Style_Devices = styled(Animated.View)`
+const Style_Devices = styled(Animated.View)<{ $breakpoint: boolean }>`
   align-self: center;
-  overflow: hidden;
-  ${({ theme }) => css`
+  ${({ theme, $breakpoint }) => css`
     gap: ${theme.spacing.m.px};
+    ${!$breakpoint && css`
+      width: 100%;
+      max-width: 350px;
+    `}
   `}
 `;
 
 const Style_CardContainer = styled.View`
+flex: 1;
   max-height: 400px;
 `;
 
@@ -63,10 +73,15 @@ const Home = ({ myHost }: HomeProps) => {
   const [transferMode, setTransferMode] = useState<'local' | 'remote'>('local');
   const [mode, setMode] =
     useState<ComponentProps<typeof Logo>['state']>('idle');
+  const { mBreakpoint } = useBreakpoint();
   const isScanningEnabled = mode === 'awaiting';
   const { services } = useZeroconf({ enabled: isScanningEnabled });
   const devicesAnimatedValue = useAnimatedValue(0);
   const { t, i18n: { language } } = useTranslation();
+
+  useEffect(() => {
+    console.log('isMedium:', mBreakpoint);
+  }, [mBreakpoint]);
 
   const initiateFileSelection = async () => {
     if (mode !== 'idle') return;
@@ -98,14 +113,15 @@ const Home = ({ myHost }: HomeProps) => {
       {myHost && <Text color="c01_30" fontSize="xs" align="center">
         {t('exposedAs', { host: myHost })}
       </Text>}
-      <Style_Content>
+      <Style_Content $breakpoint={mBreakpoint}>
         <Style_LogoContainer>
           <Logo onPress={initiateFileSelection} state={mode} />
         </Style_LogoContainer>
         <Style_Devices
+          $breakpoint={mBreakpoint}
           style={{
             opacity: devicesAnimatedValue,
-            width: devicesAnimatedValue.interpolate({
+            [mBreakpoint ? 'width' : 'height']: devicesAnimatedValue.interpolate({
               inputRange: [0, 1],
               outputRange: [0, 350],
             }),

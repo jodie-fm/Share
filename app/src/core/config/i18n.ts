@@ -12,10 +12,12 @@ const resources = {
   },
 };
 
+const lng = Intl.DateTimeFormat().resolvedOptions().locale.replace(/-.*/, '');
+
 i18next
   .use(initReactI18next) // passes i18n down to react-i18next
   .init({
-    lng: 'de',
+    lng,
     ns: ['common'],
     defaultNS: 'common',
     load: 'languageOnly',

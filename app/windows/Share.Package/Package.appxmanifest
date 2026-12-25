@@ -8,12 +8,12 @@
 
   <Identity
     Name="Share"
-    Publisher="CN=jbrunn"
+    Publisher="CN=Jodie Brunn"
     Version="1.0.0.0" />
 
   <Properties>
     <DisplayName>Share</DisplayName>
-    <PublisherDisplayName>jbrunn</PublisherDisplayName>
+    <PublisherDisplayName>Jodie Brunn</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
   </Properties>
 
