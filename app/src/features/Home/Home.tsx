@@ -1,8 +1,4 @@
-import React, {
-  ComponentProps,
-  useEffect,
-  useState,
-} from 'react';
+import React, { ComponentProps, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styled, { css } from 'styled-components/native';
 import ButtonBar from '../../shared/components/ButtonBar/ButtonBar';
@@ -14,19 +10,28 @@ import Card from '../../shared/components/Card/Card';
 import Text from '../../shared/components/Text/Text';
 import { Easing, useAnimatedValue, Animated } from 'react-native';
 
+type HomeProps = {
+  /** The host name of the current device, if available */
+  myHost: string | undefined;
+};
+
 const Style_Content = styled.View`
   position: relative;
   flex: 1;
   flex-direction: row;
-  ${({ theme }) => css`
-  `}
+  flex-wrap: wrap;
 `;
 
 const Style_LogoContainer = styled(Animated.View)`
-flex:1;
+  height: 100%;
+  /* width: 100%; */
+  flex: 1;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  align-self: center;
+  /* max-height: 800px; */
+  min-width: 300px;
   overflow: hidden;
   ${({ theme }) => css`
     gap: ${theme.spacing.xl.px};
@@ -43,30 +48,33 @@ const Style_Actions = styled.View`
 `;
 
 const Style_Devices = styled(Animated.View)`
-  align-self: flex-end;
+  align-self: center;
   overflow: hidden;
   ${({ theme }) => css`
-    gap: ${theme.spacing.xs.px};
+    gap: ${theme.spacing.m.px};
   `}
 `;
 
-const Home = () => {
+const Style_CardContainer = styled.View`
+  max-height: 400px;
+`;
+
+const Home = ({ myHost }: HomeProps) => {
   const [transferMode, setTransferMode] = useState<'local' | 'remote'>('local');
   const [mode, setMode] =
     useState<ComponentProps<typeof Logo>['state']>('idle');
-  const isScanningEnabled = mode === 'indefinite';
+  const isScanningEnabled = mode === 'awaiting';
   const { services } = useZeroconf({ enabled: isScanningEnabled });
   const devicesAnimatedValue = useAnimatedValue(0);
-  const { t } = useTranslation();
+  const { t, i18n: { language } } = useTranslation();
 
   const initiateFileSelection = async () => {
-    if (mode === 'indefinite') return;
-    setMode('awaiting');
+    if (mode !== 'idle') return;
 
     const files = await openPicker();
     if (files.length > 0) {
       console.log(files);
-      setMode('indefinite');
+      setMode('awaiting');
     } else {
       setMode('idle');
     }
@@ -81,11 +89,17 @@ const Home = () => {
     }).start();
   }, [isScanningEnabled]);
 
+  useEffect(() => {
+    console.log('services:', services);
+  }, [services]);
+
   return (
     <>
+      {myHost && <Text color="c01_30" fontSize="xs" align="center">
+        {t('exposedAs', { host: myHost })}
+      </Text>}
       <Style_Content>
-        <Style_LogoContainer
-        >
+        <Style_LogoContainer>
           <Logo onPress={initiateFileSelection} state={mode} />
         </Style_LogoContainer>
         <Style_Devices
@@ -93,18 +107,28 @@ const Home = () => {
             opacity: devicesAnimatedValue,
             width: devicesAnimatedValue.interpolate({
               inputRange: [0, 1],
-              outputRange: [0, 250],
-            })
+              outputRange: [0, 350],
+            }),
           }}
         >
-          <Card isFullHeight>
-            <Text fontSize="m">{t('lists')}</Text>
-            {services.map(service => (
-              <Button key={service.host} onPress={() => console.log(service.host)} isFullWidth>
-                {service.host}
-              </Button>
-            ))}
-          </Card>
+          <Text fontSize="xs" color="c01_30" isSingleLine align="center">
+            {String(t('selectDevice', 'Wähle ein Gerät aus'))}
+          </Text>
+          <Style_CardContainer>
+            <Card isFullHeight type="outline">
+              {services.map(service => (
+                <Button
+                  key={service.host}
+                  icon="file-export"
+                  type="transparent"
+                  onPress={() => setMode('indefinite')}
+                  isFullWidth
+                >
+                  {service.host}
+                </Button>
+              ))}
+            </Card>
+          </Style_CardContainer>
         </Style_Devices>
       </Style_Content>
       <Style_Actions>
@@ -123,9 +147,14 @@ const Home = () => {
               type: transferMode === 'remote' ? 'primary' : 'transparent',
               onPress: () => setTransferMode('remote'),
             },
+            { isSeparator: true },
+            {
+              icon: 'history',
+              type: 'transparent',
+              onPress: () => {},
+            },
           ]}
         />
-        <Button icon="history" type="transparent" />
       </Style_Actions>
     </>
   );

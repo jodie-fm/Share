@@ -17,7 +17,7 @@ export type ButtonProps = PropsWithChildren<{
   /** Icon to be displayed in the button. If undefined, no icon will be shown */
   icon?: ExtendedIconProp;
   /** Type of the button @default 'primary' */
-  type?: 'primary' | 'transparent';
+  type?: 'primary' | 'transparent' | 'outline';
   /** Toggle `flex: 1` @default false */
   isFullWidth?: boolean;
   /** Whether to show a loading icon instead of an icon @default false */
@@ -47,6 +47,9 @@ const stylesButton: Record<
   transparent: css`
     border-color: transparent;
   `,
+  outline: css`
+    border-color: ${props => props.theme.colors.c01_05};
+  `
 };
 
 const stylesColor: Record<
@@ -62,6 +65,12 @@ const stylesColor: Record<
   },
   transparent: {
     color: 'c01_60',
+    bgColor: 'rgba(255, 255, 255, 0)',
+    hoverBgColor: 'rgba(255, 255, 255, 0.075)',
+    activeBgColor: 'rgba(255, 255, 255, 0.1)',
+  },
+  outline: {
+    color: 'c01',
     bgColor: 'rgba(255, 255, 255, 0)',
     hoverBgColor: 'rgba(255, 255, 255, 0.075)',
     activeBgColor: 'rgba(255, 255, 255, 0.1)',
@@ -107,6 +116,7 @@ const Style_Content = styled.View`
 const style = StyleSheet.create({
   primary: stylesheet.topHighlight,
   transparent: {},
+  outline: {},
 });
 
 const Button = ({

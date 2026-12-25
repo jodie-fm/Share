@@ -16,7 +16,7 @@ import { far } from '@fortawesome/free-regular-svg-icons';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import { AppRoutes } from '../shared/constants/AppRoutes';
 import Zeroconf from 'react-native-zeroconf';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const Style_App = styled.View`
   flex-direction: row;
@@ -28,15 +28,17 @@ const Style_App = styled.View`
 
 const Style_Route = styled.View`
   flex: 1;
+  flex-direction: column;
   ${({ theme }) => css`
     padding: ${theme.spacing.xl.px};
-    gap: ${theme.spacing.m.px};
+    /* gap: ${theme.spacing.m.px}; */
   `}
 `;
 
 library.add(fab, far, fas);
 
 function App() {
+  const [myHost, setMyHost] = useState<string>();
   const isDarkMode = useColorScheme() === 'dark';
 
   useEffect(() => {
@@ -49,10 +51,10 @@ function App() {
           protocol: 'tcp',
           name: 'Share',
           port: 8080,
-          txt: { path: '/api', version: '1.0' },
         });
         name = service.name;
-        console.log(`Advertised as ${service.name}`);
+        console.log(`Advertised as ${service.host}`);
+        setMyHost(service.host);
       } catch (error) {
         console.warn(error);
       }
@@ -73,7 +75,7 @@ function App() {
           <NavigationProvider
             defaultRoute={AppRoutes.HOME}
             routes={{
-              [AppRoutes.HOME]: <Home />,
+              [AppRoutes.HOME]: <Home myHost={myHost} />,
             }}
           >
             <AppContent />

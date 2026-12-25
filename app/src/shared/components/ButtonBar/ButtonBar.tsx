@@ -3,10 +3,10 @@ import Button, { ButtonProps } from '../Button/Button';
 import InsetShadow from '../InsetShadow/InsetShadow';
 import styled, { css } from 'styled-components/native';
 import { stylesheet } from '../../assets/styles/theme';
-import { Animated, Easing, useAnimatedValue } from 'react-native';
+import { Animated, Easing, StyleSheet, useAnimatedValue } from 'react-native';
 
 type ButtonBarProps = {
-  buttons: Omit<ButtonProps, 'isFullWidth'>[];
+  buttons: Omit<ButtonProps & { isSeparator?: boolean }, 'isFullWidth'>[];
   /** Whether the button bar is disabled @default false */
   isDisabled?: boolean;
 } & Pick<ButtonProps, 'isFullWidth'>;
@@ -36,6 +36,14 @@ const Style_SwitchContent = styled.View`
   `}
 `;
 
+const Style_Separator = styled.View`
+  width: 1px;
+  height: 100%;
+  ${({ theme }) => css`
+    background-color: ${theme.colors.c01_10};
+  `}
+`;
+
 const ButtonBar = ({ buttons, isFullWidth, isDisabled = false }: ButtonBarProps) => {
   const rawOpacity = isDisabled ? 0.4 : 1;
   const opacity = useAnimatedValue(rawOpacity);
@@ -54,7 +62,9 @@ const ButtonBar = ({ buttons, isFullWidth, isDisabled = false }: ButtonBarProps)
     <Style_SwitchContainer $isDisabled={isDisabled} style={[stylesheet.bottomHighlight, { opacity }]}>
       <InsetShadow top={false} isFullWidth={isFullWidth}>
         <Style_SwitchContent>
-          {buttons.map((buttonProps, index) => (
+          {buttons.map(({ isSeparator, ...buttonProps }, index) => isSeparator ? (
+            <Style_Separator key={index} />
+          ) : (
             <Button key={index} {...buttonProps} isFullWidth={isFullWidth} />
           ))}
         </Style_SwitchContent>

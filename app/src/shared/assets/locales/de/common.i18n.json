@@ -1,6 +1,8 @@
 {
   "appName": "Share",
   "areas": "Bereiche",
+  "devices": "Geräte",
+  "exposedAs":  "Als '{{host}}' sichtbar",
   "files": "Dateien",
   "home": "Startseite",
   "lists": "Listen",
@@ -11,6 +13,7 @@
   "recentActivities": "Neueste Aktivitäten",
   "refresh": "Aktualisieren",
   "remote": "Remote",
+  "selectDevice": "Wähle ein Gerät aus",
   "sendFiles": "Datei(en) senden",
   "shared": "Geteilt",
   "tasks": "Aufgaben",

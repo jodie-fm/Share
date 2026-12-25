@@ -1,6 +1,8 @@
 {
   "appName": "Share",
   "areas": "Areas",
+  "devices": "Devices",
+  "exposedAs": "Exposed as '{{host}}'",
   "files": "Files",
   "home": "Home",
   "lists": "Lists",
@@ -10,6 +12,7 @@
   "quickUpload": "Quick Upload",
   "recentActivities": "Recent Activities",
   "refresh": "Refresh",
+  "selectDevice": "Select a device",
   "shared": "Shared",
   "remote": "Remote",
   "sendFiles": "Send File(s)",
