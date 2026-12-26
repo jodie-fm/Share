@@ -45,26 +45,35 @@ function App() {
   useEffect(() => {
     const zeroconf = new Zeroconf();
     let name: string | undefined;
-    (async () => {
-      try {
-        const service = await zeroconf.publishService({
-          type: 'http',
-          protocol: 'tcp',
-          name: 'Share',
-          port: 8080,
-        });
+    let cancelled = false;
+
+    zeroconf
+      .publishService({
+        type: 'http',
+        protocol: 'tcp',
+        name: 'Share',
+        port: 8080,
+      })
+      .then(service => {
         name = service.name;
-        console.log(`Advertised as ${service.host}`);
+        console.debug(`Advertised as ${service.host}`);
+        if (cancelled)
+          zeroconf
+            .unpublishService(service.name)
+            .then(() => {
+              console.debug(`Unpublished service ${name}`);
+            })
+            .catch(() => {});
         setMyHost(service.host);
-      } catch (error) {
-        console.warn(error);
-      }
-    })();
+      })
+      .catch(error => console.warn(error));
     return () => {
+      cancelled = true;
       if (name) {
         zeroconf.unpublishService(name);
-        console.log(`Unpublished service ${name}`);
+        console.debug(`Unpublished service ${name}`);
       }
+      zeroconf.removeDeviceListeners();
     };
   }, []);
 
