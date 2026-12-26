@@ -7,6 +7,7 @@ import {
   PressableProps,
   StyleSheet,
   useAnimatedValue,
+  View,
 } from 'react-native';
 import { Pressable } from 'react-native-windows';
 import InsetShadow from '../InsetShadow/InsetShadow';
@@ -49,7 +50,7 @@ const stylesButton: Record<
   `,
   outline: css`
     border-color: ${props => props.theme.colors.c01_05};
-  `
+  `,
 };
 
 const stylesColor: Record<
@@ -113,6 +114,10 @@ const Style_Content = styled.View`
   `}
 `;
 
+const Style_Row = styled.View`
+  flex-direction: row;
+`
+
 const style = StyleSheet.create({
   primary: stylesheet.topHighlight,
   transparent: {},
@@ -159,7 +164,8 @@ const Button = ({
           color={stylesColor[type].color}
           fontSize="s"
           fontWeight="bold"
-          lineHeight="l"
+          lineHeight='l'
+          isSingleLine
         >
           {children}
         </Text>
@@ -168,29 +174,31 @@ const Button = ({
   );
 
   return (
-    <Style_Button
-      $type={type}
-      $isFullWidth={isFullWidth}
-      onPress={onPress}
-      onHoverIn={() => !isDisabled && setIsHovered(true)}
-      onHoverOut={() => !isDisabled && setIsHovered(false)}
-      onPressIn={() => !isDisabled && setIsPressed(true)}
-      onPressOut={() => !isDisabled && setIsPressed(false)}
-      style={[
-        {
-          backgroundColor: activeBackgroundColor,
-        },
-        style[type],
-      ]}
-      enableFocusRing={false}
-      disabled={isDisabled}
-    >
-      {type === 'primary' ? (
-        <InsetShadow isFullWidth={isFullWidth}>{content}</InsetShadow>
-      ) : (
-        content
-      )}
-    </Style_Button>
+    <Style_Row>
+      <Style_Button
+        $type={type}
+        $isFullWidth={isFullWidth}
+        onPress={onPress}
+        onHoverIn={() => !isDisabled && setIsHovered(true)}
+        onHoverOut={() => !isDisabled && setIsHovered(false)}
+        onPressIn={() => !isDisabled && setIsPressed(true)}
+        onPressOut={() => !isDisabled && setIsPressed(false)}
+        style={[
+          {
+            backgroundColor: activeBackgroundColor,
+          },
+          style[type],
+        ]}
+        enableFocusRing={false}
+        disabled={isDisabled}
+      >
+        {type === 'primary' ? (
+          <InsetShadow isFullWidth={isFullWidth}>{content}</InsetShadow>
+        ) : (
+          content
+        )}
+      </Style_Button>
+    </Style_Row>
   );
 };
 

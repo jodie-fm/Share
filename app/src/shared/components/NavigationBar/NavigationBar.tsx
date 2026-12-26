@@ -33,28 +33,33 @@ const Style_Branding = styled.View`
 
 const Style_Navigation = styled.View`
   flex: 1;
-  ${({ theme }) => css`
-    padding: ${theme.spacing.m.px};
-    gap: ${theme.spacing.xl.px};
-  `}
 `;
 
 const Style_NavigationArea = styled.View`
   ${({ theme }) => css`
+    padding: ${theme.spacing.m.px};
     gap: ${theme.spacing.xs.px};
   `}
 `;
 
-const Style_Seperator = styled.View`
+const Style_BottomNavigation = styled(Style_NavigationArea)`
+  margin-top: auto;
+`;
+
+const Style_Seperator = styled.View<{ $isMtAuto?: boolean }>`
   height: 1px;
-  ${({ theme }) => css`
+  ${({ theme, $isMtAuto }) => css`
     background-color: ${theme.colors.c01_10};
-    margin: ${theme.spacing.xs.px} 0;
+    /* margin: ${theme.spacing.xs.px} 0; */
+    ${$isMtAuto &&
+    css`
+      margin-top: auto;
+    `}
   `}
 `;
 
 const NavigationBar = () => {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(true);
   const { currentRouteName, navigate } = useNavigation();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -100,14 +105,14 @@ const NavigationBar = () => {
           onPress={() => setIsCollapsed(!isCollapsed)}
         />
       </Style_Branding>
+      <Style_Seperator />
       <Style_Navigation>
         <Style_NavigationArea>
           {routeButton(AppRoutes.HOME, 'home', t('home'))}
-          <Style_Seperator />
-          {routeButton(AppRoutes.TASKS, 'tasks', t('tasks'))}
-          {routeButton(AppRoutes.LISTS, 'list', t('lists'))}
-          {routeButton(AppRoutes.FILES, ['far', 'file'], t('files'))}
         </Style_NavigationArea>
+        <Style_BottomNavigation>
+          {routeButton(AppRoutes.SETTINGS, 'cog', t('settings', 'Einstellungen'))}
+        </Style_BottomNavigation>
       </Style_Navigation>
     </Style_NavigationBar>
   );

@@ -5,7 +5,7 @@ import ButtonBar from '../../shared/components/ButtonBar/ButtonBar';
 import Logo from '../../shared/components/Logo/Logo';
 import Button from '../../shared/components/Button/Button';
 import { openPicker } from '@share/file-picker';
-import { useZeroconf } from 'react-native-zeroconf';
+import { Service, useZeroconf } from 'react-native-zeroconf';
 import Card from '../../shared/components/Card/Card';
 import Text from '../../shared/components/Text/Text';
 import { Easing, useAnimatedValue, Animated } from 'react-native';
@@ -19,11 +19,14 @@ type HomeProps = {
 const Style_Content = styled.View<{ $breakpoint: boolean }>`
   position: relative;
   flex: 1;
-  ${({ $breakpoint: $breakpoint }) => $breakpoint ? css`
-    flex-direction: row;
-  `: css`
-    flex-direction: column;
-  `}
+  ${({ $breakpoint: $breakpoint }) =>
+    $breakpoint
+      ? css`
+          flex-direction: row;
+        `
+      : css`
+          flex-direction: column;
+        `}
 `;
 
 const Style_LogoContainer = styled(Animated.View)`
@@ -57,7 +60,8 @@ const Style_Devices = styled(Animated.View)<{ $breakpoint: boolean }>`
   align-self: center;
   ${({ theme, $breakpoint }) => css`
     gap: ${theme.spacing.m.px};
-    ${!$breakpoint && css`
+    ${!$breakpoint &&
+    css`
       width: 100%;
       max-width: 350px;
     `}
@@ -65,23 +69,20 @@ const Style_Devices = styled(Animated.View)<{ $breakpoint: boolean }>`
 `;
 
 const Style_CardContainer = styled.View`
-flex: 1;
+  flex: 1;
   max-height: 400px;
 `;
 
 const Home = ({ myHost }: HomeProps) => {
+  const { t } = useTranslation();
+  const { mBreakpoint } = useBreakpoint();
   const [transferMode, setTransferMode] = useState<'local' | 'remote'>('local');
   const [mode, setMode] =
     useState<ComponentProps<typeof Logo>['state']>('idle');
-  const { mBreakpoint } = useBreakpoint();
-  const isScanningEnabled = mode === 'awaiting';
+    const [targetIp, setTargetIp] = useState<Service['ipv4'][number]>();
+  const isScanningEnabled = mode === 'awaiting' && !targetIp;
   const { services } = useZeroconf({ enabled: isScanningEnabled });
   const devicesAnimatedValue = useAnimatedValue(0);
-  const { t, i18n: { language } } = useTranslation();
-
-  useEffect(() => {
-    console.log('isMedium:', mBreakpoint);
-  }, [mBreakpoint]);
 
   const initiateFileSelection = async () => {
     if (mode !== 'idle') return;
@@ -101,18 +102,20 @@ const Home = ({ myHost }: HomeProps) => {
       duration: 500,
       easing: Easing.bezier(0.4, 0, 0.4, 1),
       useNativeDriver: false,
-    }).start();
-  }, [isScanningEnabled]);
-
-  useEffect(() => {
-    console.log('services:', services);
-  }, [services]);
+    }).start(({finished}) => {
+      if(finished && targetIp) {
+        setMode('indefinite')
+      }
+    });
+  }, [isScanningEnabled, targetIp]);
 
   return (
     <>
-      {myHost && <Text color="c01_30" fontSize="xs" align="center">
-        {t('exposedAs', { host: myHost })}
-      </Text>}
+      {myHost && (
+        <Text color="c01_30" fontSize="xs" align="center">
+          {t('exposedAs', { host: myHost })}
+        </Text>
+      )}
       <Style_Content $breakpoint={mBreakpoint}>
         <Style_LogoContainer>
           <Logo onPress={initiateFileSelection} state={mode} />
@@ -121,10 +124,11 @@ const Home = ({ myHost }: HomeProps) => {
           $breakpoint={mBreakpoint}
           style={{
             opacity: devicesAnimatedValue,
-            [mBreakpoint ? 'width' : 'height']: devicesAnimatedValue.interpolate({
-              inputRange: [0, 1],
-              outputRange: [0, 350],
-            }),
+            [mBreakpoint ? 'width' : 'height']:
+              devicesAnimatedValue.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, 350],
+              }),
           }}
         >
           <Text fontSize="xs" color="c01_30" isSingleLine align="center">
@@ -137,7 +141,7 @@ const Home = ({ myHost }: HomeProps) => {
                   key={service.host}
                   icon="file-export"
                   type="transparent"
-                  onPress={() => setMode('indefinite')}
+                  onPress={() => setTargetIp(service.ipv4[0])}
                   isFullWidth
                 >
                   {service.host}

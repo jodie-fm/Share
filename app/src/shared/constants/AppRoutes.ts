@@ -3,4 +3,5 @@ export const AppRoutes = {
   TASKS: 'tasks',
   LISTS: 'lists',
   FILES: 'files',
+  SETTINGS: 'settings',
 };

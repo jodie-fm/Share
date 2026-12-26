@@ -42,7 +42,7 @@ const Style_Text = styled.Text<StyleTextProps>`
     line-height: ${theme.fontSizes[$lineHeight || $fontSize].px};
     font-weight: ${$fontWeight};
     text-transform: ${$isUppercase ? 'uppercase' : 'none'};
-    text-align: ${$align}; 
+    text-align: ${$align};
   `}
 `;
 
