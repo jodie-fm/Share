@@ -16,7 +16,7 @@ import { far } from '@fortawesome/free-regular-svg-icons';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import { AppRoutes } from '../shared/constants/AppRoutes';
 import Zeroconf from 'react-native-zeroconf';
-import { LayoutChangeEvent, StatusBar, useColorScheme } from 'react-native';
+import { LayoutChangeEvent, Platform, StatusBar, useColorScheme } from 'react-native';
 import { AppProvider } from '../shared/contexts/AppContext';
 
 const Style_App = styled.View`
@@ -53,6 +53,9 @@ function App() {
         protocol: 'tcp',
         name: 'Share',
         port: 8080,
+        txt: {
+          os: Platform.OS
+        }
       })
       .then(service => {
         name = service.name;

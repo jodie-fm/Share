@@ -8,8 +8,9 @@ import { openPicker } from '@share/file-picker';
 import { Service, useZeroconf } from 'react-native-zeroconf';
 import Card from '../../shared/components/Card/Card';
 import Text from '../../shared/components/Text/Text';
-import { Easing, useAnimatedValue, Animated } from 'react-native';
+import { Easing, useAnimatedValue, Animated, Platform } from 'react-native';
 import useBreakpoint from '../../shared/hooks/useBreakpoint';
+import { IconProp } from '@fortawesome/fontawesome-svg-core';
 
 type HomeProps = {
   /** The host name of the current device, if available */
@@ -72,6 +73,14 @@ const Style_CardContainer = styled.View`
   flex: 1;
   max-height: 400px;
 `;
+
+const osIconMap: Record<typeof Platform.OS, IconProp> = {
+  ios: ['fab','apple'],
+  android: ['fab','android'],
+  windows: ['fab','windows'],
+  macos: ['fab','apple'],
+  web: 'earth-america'
+}
 
 const Home = ({ myHost }: HomeProps) => {
   const { t } = useTranslation();
@@ -139,7 +148,7 @@ const Home = ({ myHost }: HomeProps) => {
               {services.map(service => (
                 <Button
                   key={service.host}
-                  icon="file-export"
+                  icon={service.txt?.os !== undefined ? osIconMap[service.txt.os as typeof Platform.OS] : 'question'}
                   type="transparent"
                   onPress={() => setTargetIp(service.ipv4[0])}
                   isFullWidth
