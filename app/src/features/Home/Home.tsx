@@ -8,7 +8,7 @@ import { openPicker } from '@share/file-picker';
 import { Service, useZeroconf } from 'react-native-zeroconf';
 import Card from '../../shared/components/Card/Card';
 import Text from '../../shared/components/Text/Text';
-import { Easing, useAnimatedValue, Animated, Platform } from 'react-native';
+import { Easing, useAnimatedValue, Animated, Platform, View } from 'react-native';
 import useBreakpoint from '../../shared/hooks/useBreakpoint';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
 
@@ -90,7 +90,7 @@ const Home = ({ myHost }: HomeProps) => {
     useState<ComponentProps<typeof Logo>['state']>('idle');
     const [targetIp, setTargetIp] = useState<Service['ipv4'][number]>();
   const isScanningEnabled = mode === 'awaiting' && !targetIp;
-  const { services } = useZeroconf({ enabled: isScanningEnabled });
+  const { services, stop, restart, isScanning } = useZeroconf({ enabled: isScanningEnabled });
   const devicesAnimatedValue = useAnimatedValue(0);
 
   const initiateFileSelection = async () => {
@@ -118,6 +118,15 @@ const Home = ({ myHost }: HomeProps) => {
     });
   }, [isScanningEnabled, targetIp]);
 
+  useEffect(() => {
+    console.debug(services)
+  }, [services]);
+
+  useEffect(() => {
+    if(!isScanning) return;
+    setTimeout(stop, 10000)
+  }, [isScanning]);
+
   return (
     <>
       {myHost && (
@@ -140,11 +149,14 @@ const Home = ({ myHost }: HomeProps) => {
               }),
           }}
         >
-          <Text fontSize="xs" color="c01_30" isSingleLine align="center">
-            {String(t('selectDevice', 'Wähle ein Gerät aus'))}
+          <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: "center"}}>
+          <Text fontSize="s" color="c01_30" isSingleLine align="center" lineHeight='m'>
+            {t('selectDevice', 'Wähle ein Gerät aus')}
           </Text>
+          <Button icon="rotate" onPress={restart} isLoading={isScanning} isDisabled={isScanning} />
+          </View>
           <Style_CardContainer>
-            <Card isFullHeight type="outline">
+            <Card isFullHeight type="primary">
               {services.map(service => (
                 <Button
                   key={service.host}

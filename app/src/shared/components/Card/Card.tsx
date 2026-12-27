@@ -47,11 +47,15 @@ const Style_CardContainer = styled.View<{
   `}
 `;
 
-const Style_CardContent = styled.View`
+const Style_CardContent = styled.View<{ $isFullHeight?: boolean }>`
   flex-direction: column;
-  ${({ theme }) => css`
+  ${({ theme, $isFullHeight }) => css`
     padding: ${theme.spacing.m.px};
     gap: ${theme.spacing.m.px};
+    ${$isFullHeight &&
+    css`
+      flex: 1;
+    `}
   `}
 `;
 
@@ -63,7 +67,11 @@ const Card = ({
 }: CardProps) => {
   if (type === 'outline') {
     return (
-      <Style_CardContainer $isFullHeight={isFullHeight} $isFullWidth={isFullWidth} $type={type}>
+      <Style_CardContainer
+        $isFullHeight={isFullHeight}
+        $isFullWidth={isFullWidth}
+        $type={type}
+      >
         <Style_CardContent>{children}</Style_CardContent>
       </Style_CardContainer>
     );
@@ -76,7 +84,7 @@ const Card = ({
       $type={type}
     >
       <InsetShadow isFullWidth={isFullWidth}>
-        <Style_CardContent>{children}</Style_CardContent>
+        <Style_CardContent $isFullHeight={isFullHeight}>{children}</Style_CardContent>
       </InsetShadow>
     </Style_CardContainer>
   );

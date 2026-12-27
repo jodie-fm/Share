@@ -16,7 +16,12 @@ import { far } from '@fortawesome/free-regular-svg-icons';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import { AppRoutes } from '../shared/constants/AppRoutes';
 import Zeroconf from 'react-native-zeroconf';
-import { LayoutChangeEvent, Platform, StatusBar, useColorScheme } from 'react-native';
+import {
+  LayoutChangeEvent,
+  Platform,
+  StatusBar,
+  useColorScheme,
+} from 'react-native';
 import { AppProvider } from '../shared/contexts/AppContext';
 
 const Style_App = styled.View`
@@ -37,45 +42,47 @@ const Style_Route = styled.View`
 `;
 
 library.add(fab, far, fas);
+const zeroconf = new Zeroconf();
 
 function App() {
   const [myHost, setMyHost] = useState<string>();
   const isDarkMode = useColorScheme() === 'dark';
 
   useEffect(() => {
-    const zeroconf = new Zeroconf();
+    const serviceName = 'Share';
     let name: string | undefined;
     let cancelled = false;
 
-    zeroconf
-      .publishService({
-        type: 'http',
-        protocol: 'tcp',
-        name: 'Share',
-        port: 8080,
-        txt: {
-          os: Platform.OS
-        }
-      })
-      .then(service => {
-        name = service.name;
-        console.debug(`Advertised as ${service.host}`);
-        if (cancelled)
-          zeroconf
-            .unpublishService(service.name)
-            .then(() => {
-              console.debug(`Unpublished service ${name}`);
-            })
-            .catch(() => {});
-        setMyHost(service.host);
-      })
-      .catch(error => console.warn(error));
+    if (!cancelled) {
+      zeroconf
+        .publishService({
+          type: 'http',
+          protocol: 'tcp',
+          name: serviceName,
+          port: 8080,
+          txt: {
+            os: Platform.OS,
+          },
+        })
+        .then(service => {
+          name = service.name;
+          console.debug(`Advertised as ${service.host} (${service.name})`);
+          if (cancelled)
+            zeroconf
+              .unpublishService(service.name)
+              .then(() => {
+                console.debug(`Unpublished service ${name}`);
+              })
+              .catch(() => {});
+          setMyHost(service.host);
+        })
+        .catch(error => console.warn(error));
+    }
+
     return () => {
       cancelled = true;
-      if (name) {
-        zeroconf.unpublishService(name);
-        console.debug(`Unpublished service ${name}`);
-      }
+        zeroconf.unpublishService(name || serviceName);
+        console.debug(`Unpublished service ${name || serviceName}`);
       zeroconf.removeDeviceListeners();
     };
   }, []);
@@ -103,7 +110,6 @@ function AppContent() {
   const [appLayout, setAppLayout] =
     useState<LayoutChangeEvent['nativeEvent']['layout']>();
   const { Route } = useNavigation();
-  //const safeAreaInsets = useSafeAreaInsets();
 
   return (
     <AppProvider appLayout={appLayout}>
