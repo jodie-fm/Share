@@ -8,7 +8,7 @@ import { openPicker } from '@share/file-picker';
 import { Service, useZeroconf } from 'react-native-zeroconf';
 import Card from '../../shared/components/Card/Card';
 import Text from '../../shared/components/Text/Text';
-import { Easing, useAnimatedValue, Animated, Platform, View } from 'react-native';
+import { Easing, useAnimatedValue, Animated, Platform, View, FlatList } from 'react-native';
 import useBreakpoint from '../../shared/hooks/useBreakpoint';
 import { IconProp } from '@fortawesome/fontawesome-svg-core';
 
@@ -153,21 +153,23 @@ const Home = ({ myHost }: HomeProps) => {
           <Text fontSize="s" color="c01_30" isSingleLine align="center" lineHeight='m'>
             {t('selectDevice', 'Wähle ein Gerät aus')}
           </Text>
-          <Button icon="rotate" onPress={restart} isLoading={isScanning} isDisabled={isScanning} />
+          <Button icon="rotate" type='outline' onPress={restart} isLoading={isScanning} isDisabled={isScanning} />
           </View>
           <Style_CardContainer>
-            <Card isFullHeight type="primary">
-              {services.map(service => (
+            <Card isFullHeight type="outline">
+            <FlatList
+              data={services}
+              keyExtractor={(item) => item.host}
+              renderItem={({item}) => (
                 <Button
-                  key={service.host}
-                  icon={service.txt?.os !== undefined ? osIconMap[service.txt.os as typeof Platform.OS] : 'question'}
+                  icon={item.txt?.os !== undefined ? osIconMap[item.txt.os as typeof Platform.OS] : 'question'}
                   type="transparent"
-                  onPress={() => setTargetIp(service.ipv4[0])}
+                  onPress={() => setTargetIp(item.ipv4[0])}
                   isFullWidth
                 >
-                  {service.host}
-                </Button>
-              ))}
+                  {item.host}
+                </Button>)}
+            />
             </Card>
           </Style_CardContainer>
         </Style_Devices>
